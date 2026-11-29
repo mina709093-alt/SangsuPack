@@ -1,0 +1,86 @@
+name: 상수팩 묶음 만들기
+
+# 상수팩 애드온 9개의 최신 릴리스 zip을 받아 zip 하나(SangsuPack-날짜.zip)로 합쳐 릴리스합니다.
+# 들어 있는 버전이 지난 묶음과 같으면 새 릴리스를 만들지 않습니다.
+# WowUp에서 이 저장소 주소 하나만 설치하면 9개가 함께 설치·업데이트됩니다.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */6 * * *" # 6시간마다
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bundle
+  cancel-in-progress: false
+
+env:
+  OWNER: mina709093-alt
+  ADDONS: "ReagentSource KQuestGuide DisenchantHelper RotaKey BuffAlert QuestNavigator LootAssist DungeonAssist AzerothCompanion"
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 애드온별 최신 릴리스 받기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p dl stage
+          : > manifest.txt
+          for A in $ADDONS; do
+            TAG=$(gh release view --repo "$OWNER/$A" --json tagName -q .tagName)
+            ZIP=$(gh release view --repo "$OWNER/$A" --json assets -q '.assets[].name' | grep -m1 '\.zip$')
+            gh release download "$TAG" --repo "$OWNER/$A" --pattern "$ZIP" --dir dl
+            unzip -q -o "dl/$ZIP" -d stage
+            if [ ! -f "stage/$A/$A.toc" ]; then echo "::error::$A zip 안에 $A/$A.toc 가 없습니다"; exit 1; fi
+            echo "$A $TAG" >> manifest.txt
+          done
+          echo "=== 들어갈 애드온 ==="; cat manifest.txt
+          echo "=== 묶음 최상위 폴더 ==="; ls stage
+
+      - name: 지난 묶음과 비교
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          LAST=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 1 --json tagName -q '.[0].tagName // ""')
+          OLD=""
+          if [ -n "$LAST" ]; then
+            OLD=$(gh release view "$LAST" --repo "$GITHUB_REPOSITORY" --json body -q .body \
+              | sed -n '/^<!-- manifest$/,/^-->$/p' | sed '1d;$d' | tr -d '\r')
+          fi
+          if [ "$OLD" = "$(cat manifest.txt)" ]; then
+            echo "same=true" >> "$GITHUB_OUTPUT"
+            echo "지난 묶음($LAST)과 버전이 같아서 건너뜁니다."
+          else
+            echo "same=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: zip 하나로 묶어 릴리스 올리기
+        if: steps.check.outputs.same == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          BASE=$(TZ=Asia/Seoul date +%Y.%m.%d)
+          TAG="$BASE"; N=1
+          while gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; do N=$((N+1)); TAG="$BASE.$N"; done
+          (cd stage && zip -r -q -X "../SangsuPack-$TAG.zip" .)
+          {
+            echo "상수팩 묶음 $TAG"
+            echo
+            echo "| 애드온 | 버전 |"
+            echo "|---|---|"
+            while read -r A V; do echo "| $A | $V |"; done < manifest.txt
+            echo
+            echo "<!-- manifest"
+            cat manifest.txt
+            echo "-->"
+          } > notes.md
+          gh release create "$TAG" "SangsuPack-$TAG.zip" --repo "$GITHUB_REPOSITORY" --title "상수팩 $TAG" --notes-file notes.md

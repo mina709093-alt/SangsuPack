@@ -1,8 +1,8 @@
 name: 상수팩 묶음 만들기
 
-# 상수팩 애드온 9개의 최신 릴리스 zip을 받아 zip 하나(SangsuPack-날짜.zip)로 합쳐 릴리스합니다.
+# 상수팩 애드온 8개의 최신 릴리스 zip을 받아 zip 하나(SangsuPack-날짜.zip)로 합쳐 릴리스합니다.
 # 들어 있는 버전이 지난 묶음과 같으면 새 릴리스를 만들지 않습니다.
-# WowUp에서 이 저장소 주소 하나만 설치하면 9개가 함께 설치·업데이트됩니다.
+# WowUp에서 이 저장소 주소 하나만 설치하면 8개가 함께 설치·업데이트됩니다.
 on:
   push:
     branches: [main]
@@ -19,7 +19,7 @@ concurrency:
 
 env:
   OWNER: mina709093-alt
-  ADDONS: "ReagentSource KQuestGuide DisenchantHelper RotaKey BuffAlert QuestNavigator LootAssist DungeonAssist AzerothCompanion"
+  ADDONS: "ReagentSource KQuestGuide DisenchantHelper RotaKey BuffAlert LootAssist DungeonAssist AzerothCompanion"
 
 jobs:
   bundle:

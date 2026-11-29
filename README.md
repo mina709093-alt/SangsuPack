@@ -1,6 +1,6 @@
 # 상수팩 (SangsuPack)
 
-와우 포에버(WoW: Forever)용 애드온 묶음입니다. **WowUp**에 이 저장소 주소 **하나만** 넣으면 상수팩 애드온 9개가 한 번에 설치되고, 업데이트도 버튼 한 번으로 끝납니다.
+와우 포에버(WoW: Forever)용 애드온 묶음입니다. **WowUp**에 이 저장소 주소 **하나만** 넣으면 상수팩 애드온 8개가 한 번에 설치되고, 업데이트도 버튼 한 번으로 끝납니다.
 
 ## 처음 설치하기 (한 번에 받기)
 
@@ -28,7 +28,7 @@
 
 ## 업데이트하기
 
-WowUp에서 **My Addons** → 새로고침(↻) → **SangsuPack**의 **Update**를 누르면 9개가 함께 최신 버전으로 바뀝니다.
+WowUp에서 **My Addons** → 새로고침(↻) → **SangsuPack**의 **Update**를 누르면 8개가 함께 최신 버전으로 바뀝니다.
 묶음은 애드온 중 하나라도 새 버전이 나오면 몇 시간 안에 자동으로 새로 만들어집니다.
 
 게임 안에서 "최신 버전이 업데이트 되었습니다"라는 알림이 보이면, 같이 접속한 친구가 더 새 버전을 쓰고 있다는 뜻입니다. WowUp에서 업데이트해 주세요.
@@ -47,7 +47,6 @@ WowUp에서 **My Addons** → 새로고침(↻) → **SangsuPack**의 **Update**
 | DisenchantHelper (마력 추출 도우미) | 마력 추출 가능 아이템 표시, 경매장 필터, 일괄 추출 보조 |
 | RotaKey (매크로 메이커) | 스킬 순서를 그룹별로 만들고 퀵슬롯 아이콘 하나로 연타 실행 |
 | BuffAlert (버프 알림) | 등록한 버프가 사라지면 아이콘과 알림음으로 알림 |
-| QuestNavigator | 장비 / 특성 / 퀘스트 보상 정보 검증용 |
 | LootAssist (전리품 도우미) — 테스트 중 | 주사위 창에서 입찰 / 양보 / 차비 판단을 도움 (개발 중, 기능이 계속 추가됨) |
 | DungeonAssist (던전 도우미) — 테스트 중 | Forever Dungeon Routes 지도 보완: 희귀 자동 체크, 확인 못 한 우두머리 "?", 파티원과 체크 맞추기, 지도 손그림 공유 (**Forever Dungeon Routes가 있어야 동작**) |
 | AzerothCompanion (아제로스 비서) — 개발 중 | 상수팩 애드온들이 같이 쓰는 공통 기반(길 안내, 캐릭터·아이템 기록). 앞으로 기능이 여기에 모입니다 |
@@ -63,7 +62,6 @@ WowUp에서 **My Addons** → 새로고침(↻) → **SangsuPack**의 **Update**
 | DisenchantHelper | https://github.com/mina709093-alt/DisenchantHelper |
 | RotaKey | https://github.com/mina709093-alt/RotaKey |
 | BuffAlert | https://github.com/mina709093-alt/BuffAlert |
-| QuestNavigator | https://github.com/mina709093-alt/QuestNavigator |
 | LootAssist | https://github.com/mina709093-alt/LootAssist |
 | DungeonAssist | https://github.com/mina709093-alt/DungeonAssist |
 | AzerothCompanion | https://github.com/mina709093-alt/AzerothCompanion |
